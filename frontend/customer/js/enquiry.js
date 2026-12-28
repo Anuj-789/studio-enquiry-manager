@@ -8,7 +8,7 @@
    1. CONFIGURATION
 ========================================= */
 
-const API_BASE_URL = "http://127.0.0.1:5000/api";
+const API_BASE_URL = "https://studio-enquiry-manager-wx83.vercel.app/api";
 
 
 /* =========================================

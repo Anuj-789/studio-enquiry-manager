@@ -3,7 +3,7 @@
 // FORMA ADMIN - ENQUIRY MANAGEMENT
 // =========================================
 
-const ADMIN_API_BASE_URL = "http://127.0.0.1:5000/api";
+const ADMIN_API_BASE_URL = "https://studio-enquiry-manager-wx83.vercel.app/api";
 
 const enquiriesTableBody = document.getElementById(
     "enquiriesTableBody"
