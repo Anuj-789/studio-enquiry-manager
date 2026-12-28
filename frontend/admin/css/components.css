@@ -348,3 +348,134 @@
     outline: 2px solid var(--primary);
     outline-offset: 3px;
 }
+
+
+
+/* =========================================
+   DELETE CONFIRMATION MODAL
+========================================= */
+
+.delete-confirm-box {
+    width: min(460px, calc(100% - 32px));
+    max-width: 460px;
+}
+
+.delete-confirm-box .modal-header h2 {
+    margin-top: 6px;
+}
+
+.delete-confirm-box .modal-body {
+    padding-top: 18px;
+    padding-bottom: 22px;
+}
+
+.delete-confirm-box .modal-body p {
+    color: var(--text-secondary, #777);
+    font-size: 14px;
+    line-height: 1.7;
+}
+
+.delete-confirm-box .modal-footer {
+    display: flex;
+    justify-content: flex-end;
+    align-items: center;
+    gap: 12px;
+}
+
+.btn-danger {
+    display: inline-flex;
+    justify-content: center;
+    align-items: center;
+    gap: 8px;
+    min-height: 44px;
+    padding: 0 20px;
+
+    border: 1px solid #a63d35;
+    border-radius: 6px;
+
+    background: #a63d35;
+    color: #ffffff;
+
+    font-family: inherit;
+    font-size: 13px;
+    font-weight: 600;
+
+    cursor: pointer;
+    transition: background 0.2s ease, transform 0.2s ease;
+}
+
+.btn-danger:hover {
+    background: #87312b;
+    transform: translateY(-1px);
+}
+
+.btn-danger:disabled,
+.btn-secondary:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+    transform: none;
+}
+
+#deleteConfirmModal {
+    z-index: 1100;
+}
+
+#deleteConfirmModal[hidden] {
+    display: none !important;
+}
+
+#deleteConfirmModal .modal-box {
+    animation: deleteModalEnter 0.2s ease;
+}
+
+@keyframes deleteModalEnter {
+    from {
+        opacity: 0;
+        transform: translateY(12px) scale(0.98);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
+}
+
+@media (max-width: 480px) {
+    .delete-confirm-box .modal-footer {
+        flex-direction: column-reverse;
+        align-items: stretch;
+    }
+
+    .delete-confirm-box .modal-footer button {
+        width: 100%;
+    }
+}
+
+/* =========================================
+   ENQUIRY DETAILS MODAL VISIBILITY FIX
+========================================= */
+
+#enquiryModal[hidden],
+#deleteConfirmModal[hidden],
+#statusConfirmModal[hidden] {
+    display: none !important;
+}
+
+#enquiryModal:not([hidden]),
+#deleteConfirmModal:not([hidden]),
+#statusConfirmModal:not([hidden]) {
+    display: flex !important;
+    position: fixed;
+    inset: 0;
+    z-index: 1100;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+}
+
+#enquiryModal .modal-box,
+#statusConfirmModal .modal-box {
+    width: min(600px, 100%);
+    max-height: 85vh;
+    overflow-y: auto;
+}
