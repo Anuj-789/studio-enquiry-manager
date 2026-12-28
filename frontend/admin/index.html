@@ -82,7 +82,6 @@
 
             <div class="topbar-right">
                 <div class="topbar-date" id="currentDate"></div>
-
                 <div class="admin-avatar" title="Administrator">A</div>
             </div>
 
@@ -303,6 +302,7 @@
             </div>
 
             <button class="modal-close" id="closeModal"
+                    type="button"
                     aria-label="Close modal">×</button>
         </div>
 
@@ -311,7 +311,9 @@
         </div>
 
         <div class="modal-footer">
-            <button class="btn-secondary" id="modalCloseButton">Close</button>
+            <button class="btn-secondary" id="modalCloseButton" type="button">
+                Close
+            </button>
         </div>
 
     </div>
@@ -319,8 +321,106 @@
 </div>
 
 
+<!-- Delete Confirmation Modal -->
+<div class="modal-overlay" id="deleteConfirmModal" hidden>
+
+    <div class="modal-box delete-confirm-box"
+         role="alertdialog"
+         aria-modal="true"
+         aria-labelledby="deleteConfirmTitle"
+         aria-describedby="deleteConfirmMessage">
+
+        <div class="modal-header">
+            <div>
+                <span class="section-eyebrow">CONFIRM ACTION</span>
+                <h2 id="deleteConfirmTitle">Delete Enquiry?</h2>
+            </div>
+
+            <button
+                class="modal-close"
+                id="closeDeleteModal"
+                type="button"
+                aria-label="Close confirmation"
+            >×</button>
+        </div>
+
+        <div class="modal-body">
+            <p id="deleteConfirmMessage">
+                Are you sure you want to delete this enquiry?
+                This action cannot be undone.
+            </p>
+        </div>
+
+        <div class="modal-footer">
+
+            <button
+                class="btn-secondary"
+                id="cancelDelete"
+                type="button"
+            >
+                Cancel
+            </button>
+
+            <button
+                class="btn-danger"
+                id="confirmDelete"
+                type="button"
+            >
+                Yes, Delete
+            </button>
+
+        </div>
+
+    </div>
+
+</div>
+
+
+<!-- Status Update Confirmation Modal -->
+<div class="modal-overlay" id="statusConfirmModal" hidden>
+    <div class="modal-box delete-confirm-box"
+         role="alertdialog"
+         aria-modal="true"
+         aria-labelledby="statusConfirmTitle"
+         aria-describedby="statusConfirmMessage">
+
+        <div class="modal-header">
+            <div>
+                <span class="section-eyebrow">CONFIRM STATUS CHANGE</span>
+                <h2 id="statusConfirmTitle">Update Status?</h2>
+            </div>
+
+            <button class="modal-close"
+                    id="closeStatusModal"
+                    type="button"
+                    aria-label="Close confirmation">×</button>
+        </div>
+
+        <div class="modal-body">
+            <p id="statusConfirmMessage">
+                Are you sure you want to update this enquiry status?
+            </p>
+        </div>
+
+        <div class="modal-footer">
+            <button class="btn-secondary"
+                    id="cancelStatusUpdate"
+                    type="button">
+                Cancel
+            </button>
+
+            <button class="btn-danger"
+                    id="confirmStatusUpdate"
+                    type="button">
+                Confirm Update
+            </button>
+        </div>
+    </div>
+</div>
+
 <!-- Notification -->
-<div class="notification" id="notification" role="status"
+<div class="notification" id="notification"
+     role="status"
      aria-live="polite"></div>
 
 
