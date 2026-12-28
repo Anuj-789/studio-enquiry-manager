@@ -1,129 +1,167 @@
 
 <div align="center">
 
-# ✨ STUDIO ENQUIRY MANAGER
+<img src="https://capsule-render.vercel.app/api?type=venom&height=280&color=0:090D1F,50:34246B,100:00D4FF&text=STUDIO%20ENQUIRY%20MANAGER&fontSize=37&fontColor=FFFFFF&fontAlignY=45&animation=fadeIn&stroke=00D4FF&strokeWidth=1" width="100%" />
 
-<img src="https://readme-typing-svg.demolab.com?font=Fira+Code&weight=700&size=25&duration=3000&pause=1000&color=9B8B65&center=true&vCenter=true&width=700&lines=Smart+Enquiry+Management+System;Manage+Customer+Enquiries+Effortlessly;Built+with+Flask+%7C+MongoDB+%7C+JavaScript" alt="Typing SVG" />
+<img src="https://readme-typing-svg.demolab.com?font=Orbitron&weight=700&size=19&duration=2500&pause=800&color=00D4FF&center=true&vCenter=true&width=750&lines=NEXT+GENERATION+ENQUIRY+MANAGEMENT;SMART+CUSTOMER+MANAGEMENT+SYSTEM;FLASK+%2B+MONGODB+%2B+JAVASCRIPT" />
 
-### A Modern Customer Enquiry Management Solution for Interior Design Studios
+<br/>
+
+### ✦ A Next-Generation Enquiry Management Experience ✦
 
 <p>
 <a href="https://studio-enquiry-cusomer.netlify.app/">
-<img src="https://img.shields.io/badge/Live-Customer%20Website-9B8B65?style=for-the-badge&logo=netlify&logoColor=white" />
+<img src="https://img.shields.io/badge/◈_CUSTOMER_WEBSITE-00D4FF?style=for-the-badge&labelColor=090D1F" />
 </a>
 <a href="https://studio-enquiry-admin.netlify.app/">
-<img src="https://img.shields.io/badge/Live-Admin%20Dashboard-263238?style=for-the-badge&logo=netlify&logoColor=white" />
-</a>
-<a href="https://studio-enquiry-manager-wx83.vercel.app/">
-<img src="https://img.shields.io/badge/Backend-API-black?style=for-the-badge&logo=vercel" />
+<img src="https://img.shields.io/badge/◈_ADMIN_DASHBOARD-8B5CF6?style=for-the-badge&labelColor=090D1F" />
 </a>
 </p>
 
-<p>
-<img src="https://img.shields.io/badge/Python-Flask-blue?style=flat-square&logo=python" />
-<img src="https://img.shields.io/badge/Database-MongoDB-green?style=flat-square&logo=mongodb" />
-<img src="https://img.shields.io/badge/Frontend-HTML%20%7C%20CSS%20%7C%20JS-orange?style=flat-square" />
-<img src="https://img.shields.io/badge/Deployment-Netlify%20%7C%20Vercel-black?style=flat-square" />
-</p>
+<img src="https://img.shields.io/badge/PYTHON-FLASK-00D4FF?style=flat-square&logo=python&logoColor=white&labelColor=111827" />
+<img src="https://img.shields.io/badge/MONGODB-00C896?style=flat-square&logo=mongodb&logoColor=white&labelColor=111827" />
+<img src="https://img.shields.io/badge/HTML-CSS-JAVASCRIPT-8B5CF6?style=flat-square&logo=javascript&logoColor=white&labelColor=111827" />
+<img src="https://img.shields.io/badge/DEPLOYED-NETLIFY_%7C_VERCEL-00D4FF?style=flat-square&labelColor=111827" />
 
 </div>
 
 ---
 
-## 🌐 Live Application
+<div align="center">
 
-| Component | Live Link |
+## ◈ THE PROJECT
+
+**One Platform. Two Interfaces. One Smart System.**
+
+</div>
+
+Studio Enquiry Manager is a modern full-stack application designed to streamline customer enquiry management for interior design studios.
+
+It connects a beautifully designed customer-facing website with a dedicated admin dashboard, allowing enquiries to be collected, tracked, organized and managed through a centralized backend.
+
+---
+
+## ◈ LIVE EXPERIENCE
+
+<div align="center">
+
+| APPLICATION | ACCESS |
+|:---:|:---:|
+| 🏠 Customer Website | [LAUNCH WEBSITE ↗](https://studio-enquiry-cusomer.netlify.app/) |
+| 📊 Admin Dashboard | [OPEN DASHBOARD ↗](https://studio-enquiry-admin.netlify.app/) |
+| ⚡ Backend API | [EXPLORE API ↗](https://studio-enquiry-manager-wx83.vercel.app/) |
+| 💚 API Health | [CHECK STATUS ↗](https://studio-enquiry-manager-wx83.vercel.app/health) |
+| 💻 Source Code | [GITHUB REPOSITORY ↗](https://github.com/Anuj-789/studio-enquiry-manager) |
+
+</div>
+
+---
+
+## ◈ CORE CAPABILITIES
+
+<table>
+<tr>
+<td width="50%" valign="top">
+
+### 🏠 CUSTOMER EXPERIENCE
+
+- Premium responsive website
+- Interior design services showcase
+- Project showcase section
+- Interactive enquiry form
+- Client-side validation
+- Server-side validation
+- Submission feedback
+- Mobile-friendly interface
+
+</td>
+<td width="50%" valign="top">
+
+### 📊 ADMIN EXPERIENCE
+
+- Centralized dashboard
+- Enquiry overview statistics
+- Newest-first enquiry listing
+- Search by name and phone
+- Status-based filtering
+- Detailed enquiry view
+- Update enquiry status
+- Confirmed enquiry deletion
+
+</td>
+</tr>
+</table>
+
+---
+
+## ◈ ENQUIRY LIFECYCLE
+
+<div align="center">
+
+<img src="https://img.shields.io/badge/01-NEW-00D4FF?style=for-the-badge&labelColor=090D1F" />
+&nbsp; ➜ &nbsp;
+<img src="https://img.shields.io/badge/02-CONTACTED-8B5CF6?style=for-the-badge&labelColor=090D1F" />
+&nbsp; ➜ &nbsp;
+<img src="https://img.shields.io/badge/03-CLOSED-00C896?style=for-the-badge&labelColor=090D1F" />
+
+</div>
+
+Every enquiry moves through a simple status-management workflow:
+
+- **New:** Customer has submitted an enquiry.
+- **Contacted:** Studio has contacted the customer.
+- **Closed:** Enquiry has been closed.
+
+---
+
+## ◈ TECHNOLOGY MATRIX
+
+<div align="center">
+
+| LAYER | TECHNOLOGY |
 |:---|:---|
-| 🏠 Customer Website | [Open Website](https://studio-enquiry-cusomer.netlify.app/) |
-| 📊 Admin Dashboard | [Open Dashboard](https://studio-enquiry-admin.netlify.app/) |
-| ⚙️ Backend API | [Open API](https://studio-enquiry-manager-wx83.vercel.app/) |
-| ❤️ Health Check | [Check Backend Status](https://studio-enquiry-manager-wx83.vercel.app/health) |
-| 💻 GitHub Repository | [View Source Code](https://github.com/Anuj-789/studio-enquiry-manager) |
+| FRONTEND | HTML5, CSS3, JavaScript |
+| BACKEND | Python, Flask |
+| DATABASE | MongoDB Atlas |
+| DATABASE DRIVER | PyMongo |
+| API COMMUNICATION | REST API |
+| CORS | Flask-CORS |
+| CUSTOMER HOSTING | Netlify |
+| ADMIN HOSTING | Netlify |
+| BACKEND HOSTING | Vercel |
+| VERSION CONTROL | Git & GitHub |
 
-## 📖 About The Project
+</div>
 
-**Studio Enquiry Manager** is a full-stack web application developed for an interior design studio to simplify customer enquiry collection and management.
+---
 
-Customers can submit their project requirements through a modern website, while the studio owner can view, organize, search, filter, update, and manage enquiries through a dedicated admin dashboard.
+## ◈ SYSTEM ARCHITECTURE
 
-The system connects both frontend applications to a centralized Flask REST API and MongoDB Atlas database.
+<div align="center">
 
-## ✨ Key Features
+```mermaid
+flowchart TD
+    A[Customer] --> B[Customer Website]
+    B --> C[Flask REST API]
+    D[Admin / Owner] --> E[Admin Dashboard]
+    E --> C
+    C --> F[(MongoDB Atlas)]
 
-### 🏠 Customer Website
-- Modern and responsive interior design website.
-- Home, About, Services and Projects sections.
-- Customer enquiry submission form.
-- Client-side form validation.
-- Server-side input validation.
-- Clear success and error notifications.
-- Responsive layout for mobile and desktop.
-
-### 📊 Admin Dashboard
-- Centralized enquiry management.
-- Dashboard overview and enquiry statistics.
-- View all customer enquiries.
-- Latest enquiries displayed first.
-- Search by customer name or phone number.
-- Filter enquiries by status.
-- View complete enquiry details.
-- Update enquiry status.
-- Delete enquiries with confirmation.
-
-### 📌 Enquiry Status
-
-| Status | Meaning |
-|:---|:---|
-| 🟡 New | Newly received enquiry |
-| 🔵 Contacted | Customer has been contacted |
-| 🟢 Closed | Enquiry successfully closed |
-
-## 🛠️ Technology Stack
-
-| Technology | Usage |
-|:---|:---|
-| HTML5 | Frontend structure |
-| CSS3 | Styling and responsive UI |
-| JavaScript | Frontend functionality |
-| Python | Backend development |
-| Flask | REST API |
-| MongoDB Atlas | Cloud database |
-| PyMongo | Database integration |
-| Flask-CORS | Cross-origin communication |
-| Netlify | Frontend hosting |
-| Vercel | Backend hosting |
-| Git & GitHub | Version control |
-
-## 🏗️ Application Architecture
-
-```text
-                  CUSTOMER
-                     |
-                     v
-             Customer Website
-                  NETLIFY
-                     |
-                     v
-               FLASK REST API
-                  VERCEL
-                     |
-                     v
-                MONGODB ATLAS
-                     ^
-                     |
-               FLASK REST API
-                     ^
-                     |
-              ADMIN DASHBOARD
-                  NETLIFY
-                     |
-                     v
-                   OWNER
+    style A fill:#111827,stroke:#00D4FF,color:#fff
+    style B fill:#111827,stroke:#00D4FF,color:#fff
+    style C fill:#211B45,stroke:#8B5CF6,color:#fff
+    style D fill:#111827,stroke:#8B5CF6,color:#fff
+    style E fill:#111827,stroke:#8B5CF6,color:#fff
+    style F fill:#102A27,stroke:#00C896,color:#fff
 ```
 
-Both frontend applications communicate with the same backend and database.
+</div>
 
-## 📂 Project Structure
+Both interfaces communicate with one centralized backend and share the same MongoDB database.
+
+---
+
+## ◈ PROJECT STRUCTURE
 
 ```text
 studio-enquiry-manager/
@@ -132,24 +170,13 @@ studio-enquiry-manager/
 │   ├── customer/
 │   │   ├── index.html
 │   │   ├── css/
-│   │   │   ├── style.css
-│   │   │   └── responsive.css
 │   │   ├── js/
-│   │   │   ├── enquiry.js
-│   │   │   └── validation.js
 │   │   └── assets/
 │   │
 │   └── admin/
 │       ├── index.html
 │       ├── css/
-│       │   ├── dashboard.css
-│       │   ├── components.css
-│       │   └── responsive.css
 │       ├── js/
-│       │   ├── dashboard.js
-│       │   ├── enquiries.js
-│       │   ├── filters.js
-│       │   └── notifications.js
 │       └── assets/
 │
 ├── backend/
@@ -157,66 +184,36 @@ studio-enquiry-manager/
 │   ├── config.py
 │   ├── requirements.txt
 │   ├── database/
-│   │   └── db.py
 │   ├── models/
-│   │   └── enquiry_model.py
 │   ├── routes/
-│   │   └── enquiry_routes.py
 │   ├── controllers/
-│   │   └── enquiry_controller.py
 │   ├── services/
-│   │   └── enquiry_service.py
 │   └── validators/
-│       └── enquiry_validator.py
 │
 ├── sample_data.json
 ├── .gitignore
 └── README.md
 ```
 
-## 📝 Enquiry Form Details
+---
 
-The customer form collects:
+## ◈ REST API REFERENCE
 
-| Field | Description |
-|:---|:---|
-| Name | Customer's full name |
-| Phone | Contact number |
-| Email | Email address |
-| Service | Required interior design service |
-| Message | Project requirements |
-
-**Available Services:**
-- Home Interior Design
-- Office Interior Design
-- Kitchen Design
-- Bedroom Design
-- Living Room Design
-- Full Home Renovation
-- Other
-
-## 🔗 REST API Documentation
-
-**Base URL:**
+**BASE URL**
 
 ```text
 https://studio-enquiry-manager-wx83.vercel.app/api
 ```
 
-| Method | Endpoint | Description |
-|:---|:---|:---|
-| POST | `/enquiries` | Create new enquiry |
-| GET | `/enquiries` | Fetch all enquiries |
-| GET | `/enquiries/<id>` | Fetch enquiry by ID |
-| PATCH | `/enquiries/<id>/status` | Update enquiry status |
-| DELETE | `/enquiries/<id>` | Delete enquiry |
+| METHOD | ENDPOINT | ACTION |
+|:---:|:---|:---|
+| `POST` | `/enquiries` | Create enquiry |
+| `GET` | `/enquiries` | Fetch all enquiries |
+| `GET` | `/enquiries/<id>` | Fetch individual enquiry |
+| `PATCH` | `/enquiries/<id>/status` | Update status |
+| `DELETE` | `/enquiries/<id>` | Delete enquiry |
 
-### Example: Create Enquiry
-
-```http
-POST /api/enquiries
-Content-Type: application/json
-```
+### Request Example
 
 ```json
 {
@@ -228,54 +225,50 @@ Content-Type: application/json
 }
 ```
 
-### Example: Update Enquiry Status
+---
 
-```http
-PATCH /api/enquiries/ENQUIRY_ID/status
-Content-Type: application/json
-```
+## ◈ DATABASE DESIGN
 
-```json
-{
-  "status": "Contacted"
-}
-```
+| PROPERTY | VALUE |
+|:---|:---|
+| Database | `studio_enquiry_manager` |
+| Collection | `enquiries` |
+| Database Provider | MongoDB Atlas |
+| Storage | Cloud Database |
 
-## ⚙️ Installation & Setup
+The database stores customer enquiry information and its current management status.
 
-### 1. Clone Repository
+---
+
+## ◈ RUN LOCALLY
+
+**1. Clone the repository**
 
 ```bash
 git clone https://github.com/Anuj-789/studio-enquiry-manager.git
+cd studio-enquiry-manager
 ```
 
-### 2. Navigate to Backend
+**2. Enter backend directory**
 
 ```bash
-cd studio-enquiry-manager/backend
+cd backend
 ```
 
-### 3. Create Virtual Environment
+**3. Create virtual environment**
 
 ```bash
 python -m venv venv
-```
-
-Activate on Windows:
-
-```bash
 venv\Scripts\activate
 ```
 
-### 4. Install Dependencies
+**4. Install dependencies**
 
 ```bash
 pip install -r requirements.txt
 ```
 
-### 5. Configure Environment Variables
-
-Create a `.env` file inside the `backend` folder:
+**5. Configure `.env`**
 
 ```env
 SECRET_KEY=your_secret_key
@@ -283,23 +276,19 @@ MONGO_URI=your_mongodb_connection_string
 DEBUG=True
 ```
 
-Replace the MongoDB connection string with your own MongoDB Atlas URI.
-
-⚠️ **Never upload your actual `.env` file or database credentials to GitHub.**
-
-### 6. Run Backend
+**6. Start the backend**
 
 ```bash
 python app.py
 ```
 
-Backend URL:
+Backend runs at:
 
 ```text
 http://127.0.0.1:5000
 ```
 
-### 7. Run Frontend
+**7. Launch frontend**
 
 Open these files using VS Code Live Server:
 
@@ -308,74 +297,63 @@ frontend/customer/index.html
 frontend/admin/index.html
 ```
 
-For local testing, configure both frontend API URLs to point to your local Flask backend.
+Configure frontend API URLs for your local backend when running locally.
 
-## 🗄️ Database
+---
 
-**Database:** `studio_enquiry_manager`
+## ◈ SECURITY & VALIDATION
 
-**Collection:** `enquiries`
+- Client-side and server-side input validation.
+- Safe database operations.
+- Safe frontend text rendering.
+- Environment-based configuration.
+- Sensitive credentials excluded from Git.
 
-The application uses MongoDB Atlas to store customer enquiry records and their statuses.
+> **Security note:** Admin authentication is not implemented in this version. The dashboard is intended for the requested enquiry-management workflow and demonstration.
 
-A sample dataset is provided in `sample_data.json`.
+---
 
-## ☁️ Deployment Details
-
-| Application Component | Hosting Platform |
-|:---|:---|
-| Customer Website | Netlify |
-| Admin Dashboard | Netlify |
-| Flask Backend | Vercel |
-| Database | MongoDB Atlas |
-
-## 🧪 Testing
+## ◈ TESTING
 
 Backend API endpoints were tested using Postman.
 
-Testing covered:
+- Multiple enquiry creation
+- Data retrieval
+- Individual enquiry retrieval
+- Status updates
+- Enquiry deletion
+- Input validation
+- Database connectivity
 
-- Creating multiple enquiry records.
-- Fetching all enquiries.
-- Fetching individual enquiries.
-- Updating enquiry statuses.
-- Deleting enquiries.
-- Input validation.
-- MongoDB connectivity.
+---
 
-## 🔐 Security & Validation
+## ◈ FUTURE ROADMAP
 
-- Client-side and server-side validation.
-- Safe database operations.
-- Safe text rendering in the frontend.
-- Environment variables for sensitive configuration.
-- `.env` excluded through `.gitignore`.
+- [ ] Admin authentication
+- [ ] Email notifications
+- [ ] Excel and CSV export
+- [ ] Advanced analytics
+- [ ] Pagination
+- [ ] Role-based access control
 
-**Note:** Admin authentication is not implemented in this version. The dashboard is intended for the requested enquiry-management workflow and demonstration.
+---
 
-## 🚀 Future Enhancements
-
-- Admin authentication and authorization.
-- Email notifications.
-- Excel/CSV export.
-- Advanced enquiry analytics.
-- Pagination and improved data management.
-- Role-based access control.
-
-## 👨‍💻 Developer
+## ◈ DEVELOPER
 
 <div align="center">
 
+<img src="https://img.shields.io/badge/DEVELOPED_BY-ANUJ_KUMAR-8B5CF6?style=for-the-badge&labelColor=090D1F" />
+
 ### Anuj Kumar
 
-**B.Tech – Computer Science and Engineering**
+**B.Tech — Computer Science & Engineering**
 
 <a href="https://github.com/Anuj-789">
-<img src="https://img.shields.io/badge/GitHub-Anuj--789-181717?style=for-the-badge&logo=github" />
+<img src="https://img.shields.io/badge/GITHUB-ANUJ--789-00D4FF?style=for-the-badge&logo=github&logoColor=white&labelColor=090D1F" />
 </a>
 
 <a href="https://github.com/Anuj-789/studio-enquiry-manager">
-<img src="https://img.shields.io/badge/Project-Studio%20Enquiry%20Manager-9B8B65?style=for-the-badge&logo=github" />
+<img src="https://img.shields.io/badge/EXPLORE-PROJECT-8B5CF6?style=for-the-badge&logo=github&labelColor=090D1F" />
 </a>
 
 </div>
@@ -384,8 +362,10 @@ Testing covered:
 
 <div align="center">
 
-<img src="https://readme-typing-svg.demolab.com?font=Fira+Code&weight=600&size=20&pause=1000&color=9B8B65&center=true&vCenter=true&width=550&lines=Thanks+for+visiting+my+project!;Built+with+passion+and+dedication." alt="Thank You" />
+<img src="https://capsule-render.vercel.app/api?type=waving&color=0:090D1F,50:34246B,100:00D4FF&height=130&section=footer" width="100%" />
 
-⭐ **If you like this project, consider giving it a star!**
+<img src="https://readme-typing-svg.demolab.com?font=Orbitron&weight=600&size=18&duration=3000&pause=1000&color=00D4FF&center=true&vCenter=true&width=600&lines=INNOVATION+MEETS+SIMPLICITY;THANK+YOU+FOR+VISITING!" />
+
+**⭐ If you like this project, consider giving it a star!**
 
 </div>
