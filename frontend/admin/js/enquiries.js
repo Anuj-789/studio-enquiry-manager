@@ -3,26 +3,40 @@
 // FORMA ADMIN - ENQUIRY MANAGEMENT
 // =========================================
 
-const ADMIN_API_BASE_URL = "https://studio-enquiry-manager-wx83.vercel.app/api";
+const ADMIN_API_BASE_URL =
+    "https://studio-enquiry-manager-wx83.vercel.app/api";
 
-const enquiriesTableBody = document.getElementById(
-    "enquiriesTableBody"
-);
-
-const recentEnquiriesBody = document.getElementById(
-    "recentEnquiriesBody"
-);
-
-const enquiryResultCount = document.getElementById(
-    "enquiryResultCount"
-);
-
+// Table elements
+const enquiriesTableBody = document.getElementById("enquiriesTableBody");
+const recentEnquiriesBody = document.getElementById("recentEnquiriesBody");
+const enquiryResultCount = document.getElementById("enquiryResultCount");
 const emptyState = document.getElementById("emptyState");
 
+// Enquiry details modal
 const enquiryModal = document.getElementById("enquiryModal");
 const modalBody = document.getElementById("modalBody");
 
+// Delete confirmation modal
+const deleteConfirmModal = document.getElementById("deleteConfirmModal");
+const confirmDeleteButton = document.getElementById("confirmDelete");
+const cancelDeleteButton = document.getElementById("cancelDelete");
+const closeDeleteButton = document.getElementById("closeDeleteModal");
+
+// Status confirmation modal
+const statusConfirmModal = document.getElementById("statusConfirmModal");
+const statusConfirmMessage = document.getElementById("statusConfirmMessage");
+const confirmStatusButton = document.getElementById("confirmStatusUpdate");
+const cancelStatusButton = document.getElementById("cancelStatusUpdate");
+const closeStatusButton = document.getElementById("closeStatusModal");
+
+// Application state
 let currentEnquiries = [];
+
+let pendingDeleteId = null;
+let isDeletingEnquiry = false;
+
+let pendingStatusUpdate = null;
+let isUpdatingStatus = false;
 
 
 // =========================================
@@ -50,9 +64,7 @@ async function apiRequest(endpoint, options = {}) {
     }
 
     if (!response.ok) {
-        throw new Error(
-            result.message || "Something went wrong."
-        );
+        throw new Error(result.message || "Something went wrong.");
     }
 
     return result;
@@ -60,7 +72,7 @@ async function apiRequest(endpoint, options = {}) {
 
 
 // =========================================
-// HELPER: CREATE SAFE HTML ELEMENTS
+// SAFE ELEMENT CREATION
 // =========================================
 
 function createElement(tag, className = "", text = "") {
@@ -159,22 +171,19 @@ function createClientInfo(enquiry) {
 // =========================================
 
 function createStatusSelect(enquiry) {
-    const select = createElement(
-        "select",
-        "status-select"
-    );
+    const select = createElement("select", "status-select");
 
     select.dataset.id = enquiry._id;
-    select.setAttribute("aria-label", `Change status for ${enquiry.name || "enquiry"}`);
+
+    select.setAttribute(
+        "aria-label",
+        `Change status for ${enquiry.name || "enquiry"}`
+    );
 
     const statuses = ["New", "Contacted", "Closed"];
 
     statuses.forEach(status => {
-        const option = createElement(
-            "option",
-            "",
-            status
-        );
+        const option = createElement("option", "", status);
 
         option.value = status;
         option.selected = status === enquiry.status;
@@ -191,10 +200,7 @@ function createStatusSelect(enquiry) {
 // =========================================
 
 function createActionButtons(enquiryId) {
-    const wrapper = createElement(
-        "div",
-        "action-buttons"
-    );
+    const wrapper = createElement("div", "action-buttons");
 
     const viewButton = createElement(
         "button",
@@ -234,11 +240,8 @@ function showTableMessage(message, colspan = 6) {
     if (!enquiriesTableBody) return;
 
     const row = document.createElement("tr");
-    const cell = createElement(
-        "td",
-        "table-message",
-        message
-    );
+
+    const cell = createElement("td", "table-message", message);
 
     cell.colSpan = colspan;
 
@@ -254,20 +257,17 @@ function showTableMessage(message, colspan = 6) {
 async function loadEnquiries(search = "", status = "") {
     if (!enquiriesTableBody) return;
 
-    if (emptyState) emptyState.hidden = true;
+    if (emptyState) {
+        emptyState.hidden = true;
+    }
 
     showTableMessage("Loading enquiries...");
 
     try {
         const params = new URLSearchParams();
 
-        if (search) {
-            params.set("search", search);
-        }
-
-        if (status) {
-            params.set("status", status);
-        }
+        if (search) params.set("search", search);
+        if (status) params.set("status", status);
 
         const queryString = params.toString();
 
@@ -328,31 +328,19 @@ function renderEnquiries(enquiries) {
     enquiries.forEach(enquiry => {
         const row = document.createElement("tr");
 
-        // Client
         const clientCell = document.createElement("td");
         clientCell.appendChild(createClientInfo(enquiry));
 
-        // Service
         const serviceCell = document.createElement("td");
         serviceCell.appendChild(
-            createElement(
-                "span",
-                "service-name",
-                enquiry.service || "—"
-            )
+            createElement("span", "service-name", enquiry.service || "—")
         );
 
-        // Message
         const messageCell = document.createElement("td");
         messageCell.appendChild(
-            createElement(
-                "span",
-                "message-preview",
-                enquiry.message || "—"
-            )
+            createElement("span", "message-preview", enquiry.message || "—")
         );
 
-        // Date
         const dateCell = document.createElement("td");
         dateCell.appendChild(
             createElement(
@@ -362,15 +350,11 @@ function renderEnquiries(enquiries) {
             )
         );
 
-        // Status
         const statusCell = document.createElement("td");
         statusCell.appendChild(createStatusSelect(enquiry));
 
-        // Actions
         const actionCell = document.createElement("td");
-        actionCell.appendChild(
-            createActionButtons(enquiry._id)
-        );
+        actionCell.appendChild(createActionButtons(enquiry._id));
 
         row.append(
             clientCell,
@@ -401,6 +385,7 @@ function renderRecentEnquiries(enquiries) {
 
     if (recent.length === 0) {
         const row = document.createElement("tr");
+
         const cell = createElement(
             "td",
             "table-message",
@@ -408,6 +393,7 @@ function renderRecentEnquiries(enquiries) {
         );
 
         cell.colSpan = 5;
+
         row.appendChild(cell);
         recentEnquiriesBody.appendChild(row);
 
@@ -426,19 +412,13 @@ function renderRecentEnquiries(enquiries) {
         serviceCell.textContent = enquiry.service || "—";
 
         const dateCell = document.createElement("td");
-        dateCell.textContent = formatEnquiryDate(
-            enquiry.createdAt
-        );
+        dateCell.textContent = formatEnquiryDate(enquiry.createdAt);
 
         const statusCell = document.createElement("td");
-        statusCell.appendChild(
-            createStatusBadge(enquiry.status)
-        );
+        statusCell.appendChild(createStatusBadge(enquiry.status));
 
         const actionCell = document.createElement("td");
-        actionCell.appendChild(
-            createActionButtons(enquiry._id)
-        );
+        actionCell.appendChild(createActionButtons(enquiry._id));
 
         row.append(
             clientCell,
@@ -456,10 +436,73 @@ function renderRecentEnquiries(enquiries) {
 
 
 // =========================================
-// UPDATE ENQUIRY STATUS
+// STATUS CONFIRMATION MODAL
 // =========================================
 
-async function updateEnquiryStatus(enquiryId, newStatus, selectElement = null) {
+function openStatusConfirmation(selectElement) {
+    if (!statusConfirmModal || isUpdatingStatus) return;
+
+    const enquiryId = selectElement.dataset.id;
+
+    const enquiry = currentEnquiries.find(
+        item => String(item._id) === String(enquiryId)
+    );
+
+    if (!enquiry) {
+        showNotification("Enquiry not found. Please refresh.", "error");
+        return;
+    }
+
+    const previousStatus = enquiry.status;
+    const newStatus = selectElement.value;
+
+    if (previousStatus === newStatus) return;
+
+    pendingStatusUpdate = {
+        enquiryId,
+        previousStatus,
+        newStatus,
+        selectElement
+    };
+
+    // Restore old value until user confirms
+    selectElement.value = previousStatus;
+
+    statusConfirmMessage.textContent =
+        `Are you sure you want to change the status from "${previousStatus}" to "${newStatus}"?`;
+
+    statusConfirmModal.hidden = false;
+
+    cancelStatusButton?.focus();
+}
+
+
+function closeStatusConfirmation() {
+    if (isUpdatingStatus) return;
+
+    if (pendingStatusUpdate?.selectElement) {
+        pendingStatusUpdate.selectElement.value =
+            pendingStatusUpdate.previousStatus;
+    }
+
+    pendingStatusUpdate = null;
+
+    if (statusConfirmModal) {
+        statusConfirmModal.hidden = true;
+    }
+}
+
+
+// =========================================
+// STATUS UPDATE API
+// =========================================
+
+async function updateEnquiryStatus(
+    enquiryId,
+    newStatus,
+    previousStatus,
+    selectElement
+) {
     if (selectElement) {
         selectElement.disabled = true;
     }
@@ -475,61 +518,163 @@ async function updateEnquiryStatus(enquiryId, newStatus, selectElement = null) {
             }
         );
 
-        showNotification("Enquiry status updated successfully!");
-
-        // Update local data without immediately rebuilding the table
         currentEnquiries = currentEnquiries.map(enquiry =>
-            enquiry._id === enquiryId
+            String(enquiry._id) === String(enquiryId)
                 ? { ...enquiry, status: newStatus }
                 : enquiry
         );
 
-        // Update the selected row's badge/status
-        if (selectElement) {
-            selectElement.disabled = false;
-        }
+        showNotification(
+            "Enquiry status updated successfully!",
+            "success"
+        );
 
-        // Refresh dashboard counts and recent enquiries
-        const result = await apiRequest("/enquiries");
-        const allEnquiries = result.data || [];
-
-        updateDashboardStatistics(allEnquiries);
-        renderRecentEnquiries(allEnquiries);
-
-        // Update status in the current table without rebuilding it
-        if (selectElement) {
-            selectElement.disabled = false;
-            selectElement.value = newStatus;
-        }
+        await refreshAllDashboardData();
 
     } catch (error) {
         console.error("Status update error:", error);
+
+        if (selectElement) {
+            selectElement.value = previousStatus;
+            selectElement.disabled = false;
+        }
 
         showNotification(
             error.message || "Unable to update status.",
             "error"
         );
 
-        if (selectElement) {
-            selectElement.value = currentEnquiries.find(
-                item => item._id === enquiryId
-            )?.status || "New";
-
-            selectElement.disabled = false;
-        }
     }
 }
 
+
 // =========================================
-// DELETE ENQUIRY
+// CONFIRM STATUS UPDATE
 // =========================================
 
-async function deleteEnquiry(enquiryId) {
-    const confirmed = window.confirm(
-        "Are you sure you want to delete this enquiry? This action cannot be undone."
-    );
+async function confirmStatusChange() {
+    if (!pendingStatusUpdate || isUpdatingStatus) return;
 
-    if (!confirmed) return;
+    const update = pendingStatusUpdate;
+
+    isUpdatingStatus = true;
+
+    if (confirmStatusButton) {
+        confirmStatusButton.disabled = true;
+        confirmStatusButton.textContent = "Updating...";
+    }
+
+    if (cancelStatusButton) cancelStatusButton.disabled = true;
+    if (closeStatusButton) closeStatusButton.disabled = true;
+
+    statusConfirmModal.hidden = true;
+
+    try {
+        await updateEnquiryStatus(
+            update.enquiryId,
+            update.newStatus,
+            update.previousStatus,
+            update.selectElement
+        );
+
+    } finally {
+        isUpdatingStatus = false;
+        pendingStatusUpdate = null;
+
+        if (confirmStatusButton) {
+            confirmStatusButton.disabled = false;
+            confirmStatusButton.textContent = "Confirm Update";
+        }
+
+        if (cancelStatusButton) cancelStatusButton.disabled = false;
+        if (closeStatusButton) closeStatusButton.disabled = false;
+    }
+}
+
+
+confirmStatusButton?.addEventListener(
+    "click",
+    confirmStatusChange
+);
+
+cancelStatusButton?.addEventListener(
+    "click",
+    closeStatusConfirmation
+);
+
+closeStatusButton?.addEventListener(
+    "click",
+    closeStatusConfirmation
+);
+
+statusConfirmModal?.addEventListener("click", event => {
+    if (event.target === statusConfirmModal) {
+        closeStatusConfirmation();
+    }
+});
+
+
+// =========================================
+// DELETE CONFIRMATION MODAL
+// =========================================
+
+function openDeleteConfirmation(enquiryId) {
+    if (!deleteConfirmModal || isDeletingEnquiry) return;
+
+    pendingDeleteId = enquiryId;
+
+    deleteConfirmModal.hidden = false;
+
+    cancelDeleteButton?.focus();
+}
+
+
+function closeDeleteConfirmation() {
+    if (isDeletingEnquiry) return;
+
+    pendingDeleteId = null;
+
+    if (deleteConfirmModal) {
+        deleteConfirmModal.hidden = true;
+    }
+}
+
+
+closeDeleteButton?.addEventListener(
+    "click",
+    closeDeleteConfirmation
+);
+
+cancelDeleteButton?.addEventListener(
+    "click",
+    closeDeleteConfirmation
+);
+
+deleteConfirmModal?.addEventListener("click", event => {
+    if (event.target === deleteConfirmModal) {
+        closeDeleteConfirmation();
+    }
+});
+
+
+// =========================================
+// CONFIRM AND DELETE ENQUIRY
+// =========================================
+
+async function confirmDeleteEnquiry() {
+    if (!pendingDeleteId || isDeletingEnquiry) return;
+
+    const enquiryId = pendingDeleteId;
+
+    isDeletingEnquiry = true;
+
+    if (confirmDeleteButton) {
+        confirmDeleteButton.disabled = true;
+        confirmDeleteButton.textContent = "Deleting...";
+    }
+
+    if (cancelDeleteButton) cancelDeleteButton.disabled = true;
+    if (closeDeleteButton) closeDeleteButton.disabled = true;
 
     try {
         await apiRequest(
@@ -539,8 +684,12 @@ async function deleteEnquiry(enquiryId) {
             }
         );
 
+        deleteConfirmModal.hidden = true;
+        pendingDeleteId = null;
+
         showNotification(
-            "Enquiry deleted successfully!"
+            "Enquiry deleted successfully!",
+            "success"
         );
 
         await refreshAllDashboardData();
@@ -552,8 +701,25 @@ async function deleteEnquiry(enquiryId) {
             error.message || "Unable to delete enquiry.",
             "error"
         );
+
+    } finally {
+        isDeletingEnquiry = false;
+
+        if (confirmDeleteButton) {
+            confirmDeleteButton.disabled = false;
+            confirmDeleteButton.textContent = "Yes, Delete";
+        }
+
+        if (cancelDeleteButton) cancelDeleteButton.disabled = false;
+        if (closeDeleteButton) closeDeleteButton.disabled = false;
     }
 }
+
+
+confirmDeleteButton?.addEventListener(
+    "click",
+    confirmDeleteEnquiry
+);
 
 
 // =========================================
@@ -561,13 +727,17 @@ async function deleteEnquiry(enquiryId) {
 // =========================================
 
 async function viewEnquiry(enquiryId) {
+    if (!enquiryModal || !modalBody) {
+        console.error("Enquiry modal or modal body element not found.");
+        showNotification("Enquiry details modal is unavailable.", "error");
+        return;
+    }
+
+    // Open modal immediately
+    modalBody.textContent = "Loading enquiry details...";
+    enquiryModal.hidden = false;
+
     try {
-        if (!enquiryModal || !modalBody) return;
-
-        modalBody.textContent = "Loading enquiry details...";
-
-        enquiryModal.hidden = false;
-
         const result = await apiRequest(
             `/enquiries/${encodeURIComponent(enquiryId)}`
         );
@@ -583,18 +753,18 @@ async function viewEnquiry(enquiryId) {
     } catch (error) {
         console.error("Enquiry detail error:", error);
 
+        modalBody.textContent = "Unable to load enquiry details.";
+
         showNotification(
             error.message || "Unable to load enquiry details.",
             "error"
         );
-
-        closeEnquiryModal();
     }
 }
 
 
 // =========================================
-// RENDER MODAL DETAILS SAFELY
+// RENDER ENQUIRY DETAILS SAFELY
 // =========================================
 
 function renderEnquiryDetails(enquiry) {
@@ -621,10 +791,12 @@ function renderEnquiryDetails(enquiry) {
     addDetail("Phone Number", enquiry.phone);
     addDetail("Email Address", enquiry.email);
     addDetail("Service Required", enquiry.service);
+
     addDetail(
         "Enquiry Date",
         formatEnquiryDate(enquiry.createdAt)
     );
+
     addDetail("Current Status", enquiry.status);
 
     addDetail(
@@ -635,18 +807,14 @@ function renderEnquiryDetails(enquiry) {
 
     const messageItem = grid.lastElementChild;
 
-    if (messageItem) {
-        messageItem.querySelector("p")?.classList.add(
-            "detail-message"
-        );
-    }
+    messageItem?.querySelector("p")?.classList.add("detail-message");
 
     modalBody.appendChild(grid);
 }
 
 
 // =========================================
-// CLOSE MODAL
+// CLOSE ENQUIRY DETAILS MODAL
 // =========================================
 
 function closeEnquiryModal() {
@@ -654,6 +822,7 @@ function closeEnquiryModal() {
         enquiryModal.hidden = true;
     }
 }
+
 
 document.getElementById("closeModal")?.addEventListener(
     "click",
@@ -671,62 +840,90 @@ enquiryModal?.addEventListener("click", event => {
     }
 });
 
-document.addEventListener("keydown", event => {
-    if (
-        event.key === "Escape" &&
-        enquiryModal &&
-        !enquiryModal.hidden
-    ) {
-        closeEnquiryModal();
-    }
-});
-
 
 // =========================================
-// TABLE EVENT DELEGATION
+// TABLE ACTION EVENTS
 // =========================================
 
-function handleEnquiryTableEvents(event) {
-    const target = event.target;
-
-    if (
-        target instanceof HTMLSelectElement &&
-        target.classList.contains("status-select")
-    ) {
-        updateEnquiryStatus(
-            target.dataset.id,
-            target.value,
-            target
-        );
-
-        return;
-    }
-
-    const button = target.closest("button[data-action]");
+function handleEnquiryTableClick(event) {
+    const button = event.target.closest("button[data-action]");
 
     if (!button) return;
 
     const enquiryId = button.dataset.id;
+
+    if (!enquiryId) return;
 
     if (button.dataset.action === "view") {
         viewEnquiry(enquiryId);
     }
 
     if (button.dataset.action === "delete") {
-        deleteEnquiry(enquiryId);
+        openDeleteConfirmation(enquiryId);
     }
 }
 
 
 // =========================================
-// KEYBOARD SUPPORT FOR MODAL
+// STATUS CHANGE EVENTS
 // =========================================
 
-document.getElementById("closeModal")?.addEventListener(
-    "keydown",
-    event => {
-        if (event.key === "Enter" || event.key === " ") {
-            closeEnquiryModal();
-        }
+function handleStatusChange(event) {
+    const select = event.target;
+
+    if (
+        !(select instanceof HTMLSelectElement) ||
+        !select.classList.contains("status-select")
+    ) {
+        return;
     }
+
+    openStatusConfirmation(select);
+}
+
+
+// =========================================
+// REGISTER TABLE EVENTS
+// =========================================
+
+enquiriesTableBody?.addEventListener(
+    "click",
+    handleEnquiryTableClick
 );
+
+recentEnquiriesBody?.addEventListener(
+    "click",
+    handleEnquiryTableClick
+);
+
+enquiriesTableBody?.addEventListener(
+    "change",
+    handleStatusChange
+);
+
+
+// =========================================
+// KEYBOARD SUPPORT
+// =========================================
+
+document.addEventListener("keydown", event => {
+    if (event.key !== "Escape") return;
+
+    if (statusConfirmModal && !statusConfirmModal.hidden) {
+        closeStatusConfirmation();
+        return;
+    }
+
+    if (
+        deleteConfirmModal &&
+        !deleteConfirmModal.hidden &&
+        !isDeletingEnquiry
+    ) {
+        closeDeleteConfirmation();
+        return;
+    }
+
+    if (enquiryModal && !enquiryModal.hidden) {
+        closeEnquiryModal();
+    }
+});
