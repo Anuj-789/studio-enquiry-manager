@@ -1,0 +1,590 @@
+StudioDesk – Project Documentation
+Project: Interior Design Enquiry Management System
+Backend: Python Flask
+Database: MongoDB
+Frontend: HTML, CSS, JavaScript, Bootstrap
+Version: 1.0.0
+
+1. Project Overview
+StudioDesk is a web-based enquiry management system designed for small interior design studios.
+
+It helps studio owners collect, store, manage and track customer enquiries from a single dashboard.
+
+The application has two main sections:
+
+Customer Website – Customers can submit interior design enquiries.
+
+Admin Dashboard – Owners can manage and track all enquiries.
+
+2. Technology Stack
+Technology
+
+Purpose
+
+HTML5
+
+Page structure
+
+CSS3
+
+Styling
+
+Bootstrap
+
+Responsive design
+
+JavaScript
+
+Form validation
+
+Python
+
+Backend programming
+
+Flask
+
+Web framework
+
+PyMongo
+
+MongoDB connection
+
+MongoDB
+
+Database
+
+GitHub
+
+Version control
+
+3. Final Project Folder Structure
+
+text
+StudioDesk/
+│
+├── templates/
+│   ├── customer/
+│   │   ├── index.html
+│   │   ├── about.html
+│   │   ├── services.html
+│   │   ├── enquiry.html
+│   │   └── thank-you.html
+│   │
+│   ├── admin/
+│   │   ├── dashboard.html
+│   │   ├── enquiries.html
+│   │   └── enquiry-details.html
+│   │
+│   └── components/
+│       ├── navbar.html
+│       ├── sidebar.html
+│       └── footer.html
+│
+├── static/
+│   ├── css/
+│   │   ├── style.css
+│   │   ├── customer.css
+│   │   └── admin.css
+│   │
+│   ├── js/
+│   │   ├── api.js
+│   │   ├── enquiry.js
+│   │   ├── dashboard.js
+│   │   └── validation.js
+│   │
+│   └── images/
+│
+├── backend/
+│   ├── app.py
+│   ├── config.py
+│   ├── db.py
+│   │
+│   ├── routes/
+│   │   ├── __init__.py
+│   │   ├── enquiry_routes.py
+│   │   └── admin_routes.py
+│   │
+│   └── utils/
+│       ├── __init__.py
+│       └── validators.py
+│
+├── database/
+│   ├── sample_data.py
+│   └── indexes.py
+│
+├── requirements.txt
+├── .env.example
+├── .gitignore
+└── README.md
+4. Folder Responsibilities
+Folder/File
+
+Responsibility
+
+templates/customer
+
+Customer website pages
+
+templates/admin
+
+Admin dashboard pages
+
+templates/components
+
+Reusable HTML components
+
+static/css
+
+CSS styling
+
+static/js
+
+JavaScript functionality
+
+static/images
+
+Images and logos
+
+backend/app.py
+
+Flask application entry point
+
+backend/config.py
+
+Application configuration
+
+backend/db.py
+
+MongoDB connection
+
+backend/routes
+
+Application routes and APIs
+
+backend/utils
+
+Validation and helper functions
+
+database
+
+Sample data and database indexes
+
+requirements.txt
+
+Python dependencies
+
+.env.example
+
+Environment configuration example
+
+.gitignore
+
+Files excluded from GitHub
+
+README.md
+
+Project documentation
+
+5. Customer Website Features
+The customer website allows visitors to explore the interior design studio and submit enquiries.
+
+Pages:
+
+Home
+
+About
+
+Services
+
+Enquiry Form
+
+Thank You
+
+Enquiry form fields:
+
+Full Name
+
+Phone Number
+
+Email Address
+
+Service Required
+
+Message
+
+Available services:
+
+Home Interior Design
+
+Kitchen Design
+
+Bedroom Design
+
+Office Interior Design
+
+Full Home Renovation
+
+6. Admin Dashboard Features
+The admin dashboard provides centralized enquiry management.
+
+Features:
+
+Total enquiries count.
+
+New enquiries count.
+
+Contacted enquiries count.
+
+Closed enquiries count.
+
+View all enquiries.
+
+Search by customer name.
+
+Search by phone number.
+
+Filter enquiries by status.
+
+Update enquiry status.
+
+Delete enquiries with confirmation.
+
+View individual enquiry details.
+
+7. Backend Architecture
+The backend is developed using Python Flask.
+
+Responsibilities:
+
+Handle frontend requests.
+
+Process submitted enquiry data.
+
+Validate user input.
+
+Communicate with MongoDB.
+
+Create and retrieve enquiries.
+
+Update enquiry statuses.
+
+Delete enquiry records.
+
+Generate dashboard statistics.
+
+The backend follows a modular, MVC-inspired structure.
+
+8. MongoDB Database Design
+Database Name: studio_enquiry_db
+
+Collection Name: enquiries
+
+Example document:
+
+
+json
+{
+  "_id": "ObjectId",
+  "name": "Rahul Sharma",
+  "phone": "9876543210",
+  "email": "rahul@gmail.com",
+  "service": "Home Interior Design",
+  "message": "Need complete home interior design.",
+  "status": "New",
+  "created_at": "datetime",
+  "updated_at": "datetime"
+}
+Status values:
+
+New
+
+Contacted
+
+Closed
+
+Every new enquiry will automatically receive the New status.
+
+Recommended indexes:
+
+Created date (descending).
+
+Customer name.
+
+Phone number.
+
+Status.
+
+9. API Endpoints
+Method
+
+Endpoint
+
+Purpose
+
+POST
+
+/api/enquiries
+
+Create enquiry
+
+GET
+
+/api/enquiries
+
+Get all enquiries
+
+GET
+
+/api/enquiries/id
+
+Get enquiry details
+
+PATCH
+
+/api/enquiries/id/status
+
+Update status
+
+DELETE
+
+/api/enquiries/id
+
+Delete enquiry
+
+GET
+
+/api/dashboard/stats
+
+Dashboard statistics
+
+Search and filtering example:
+
+
+text
+/api/enquiries?search=rahul&status=New&page=1
+10. Application Workflow
+Customer Workflow:
+
+Customer visits the website.
+
+Customer explores available services.
+
+Customer fills out the enquiry form.
+
+JavaScript validates the input.
+
+Form data is sent to Flask.
+
+Flask performs server-side validation.
+
+Valid data is stored in MongoDB.
+
+Customer receives a success message.
+
+Admin Workflow:
+
+Owner opens the admin dashboard.
+
+Dashboard displays enquiry statistics.
+
+Owner views all enquiries.
+
+Owner searches or filters enquiries.
+
+Owner checks enquiry details.
+
+Owner updates the enquiry status.
+
+Owner can delete enquiries after confirmation.
+
+11. Installation and Setup
+Requirements:
+
+Python 3.10+
+
+MongoDB Atlas or local MongoDB
+
+VS Code
+
+pip
+
+Step 1: Create virtual environment
+
+
+bash
+python -m venv venv
+Windows:
+
+
+bash
+venv\Scripts\activate
+Step 2: Install dependencies
+
+
+bash
+pip install -r requirements.txt
+Step 3: Configure environment variables
+
+Create .env in the project root:
+
+
+env
+SECRET_KEY=your-secret-key
+MONGO_URI=your-mongodb-connection-string
+DATABASE_NAME=studio_enquiry_db
+Step 4: Start the application
+
+
+bash
+python backend/app.py
+Open:
+
+http://127.0.0.1:5000/
+
+12. Requirements File
+Recommended requirements.txt:
+
+
+text
+Flask
+pymongo
+python-dotenv
+dnspython
+pytest
+13. Security and Validation
+The application will implement:
+
+Browser-side form validation.
+
+Server-side form validation.
+
+Safe MongoDB queries using PyMongo.
+
+Jinja2 automatic HTML escaping.
+
+Valid MongoDB ObjectId checks.
+
+Allowed status value verification.
+
+Environment variables for credentials.
+
+Delete confirmation before removing records.
+
+Note: Login is not required by the assignment. The admin panel should be used only in a controlled demonstration environment until authentication and authorization are added.
+
+14. Testing Checklist
+Test
+
+Expected Result
+
+Valid enquiry submission
+
+Successfully saved
+
+Empty form
+
+Error message
+
+Invalid email
+
+Validation error
+
+Invalid phone
+
+Validation error
+
+View enquiries
+
+Records displayed
+
+Search by name
+
+Matching records displayed
+
+Search by phone
+
+Matching records displayed
+
+Status filtering
+
+Correct records displayed
+
+Status update
+
+Status changed
+
+Delete enquiry
+
+Confirmation required
+
+Mobile screen
+
+Responsive interface
+
+15. Future Enhancements
+Possible future improvements:
+
+Admin authentication.
+
+Multiple studio accounts.
+
+Email notifications.
+
+Customer follow-up reminders.
+
+CSV export.
+
+Appointment scheduling.
+
+Enquiry analytics.
+
+WhatsApp integration.
+
+These are optional enhancements, not mandatory assignment requirements.
+
+16. Final Submission Requirements
+Tech77 assignment ke liye:
+
+Complete source code.
+
+GitHub repository or ZIP file.
+
+MongoDB sample data or database setup instructions.
+
+README documentation.
+
+Live application link or 2–3 minute demo video.
+
+17. Demo Video Plan
+Recommended duration: 2–3 minutes.
+
+Introduce StudioDesk.
+
+Show customer website.
+
+Submit a new enquiry.
+
+Show success message.
+
+Open admin dashboard.
+
+Display submitted enquiry.
+
+Demonstrate search and filtering.
+
+Update enquiry status.
+
+Demonstrate delete confirmation.
+
+18. Conclusion
+StudioDesk is a simple and responsive enquiry management solution for interior design studios.
+
+It demonstrates full-stack web development using Flask, MongoDB, HTML, CSS and JavaScript.
+
+The application focuses on enquiry collection, database management, CRUD operations, validation and a user-friendly admin dashboard.
+
+Developed for: Tech77 – Tech Team Intern Assignment
+
+Candidate ID: 8817308
+
+Project Version: 1.0.0

@@ -1,0 +1,334 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="FORMA Interior Studio - Enquiry Management Dashboard">
+    <title>Dashboard | FORMA Interior Studio</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="css/dashboard.css">
+    <link rel="stylesheet" href="css/components.css">
+    <link rel="stylesheet" href="css/responsive.css">
+</head>
+
+<body>
+
+<div class="dashboard-layout">
+
+    <!-- Sidebar -->
+    <aside class="sidebar" id="sidebar">
+
+        <div class="sidebar-brand">
+            <a href="#" class="brand-logo">FORMA<span>.</span></a>
+            <p>INTERIOR STUDIO</p>
+        </div>
+
+        <div class="sidebar-section">
+            <span class="sidebar-label">WORKSPACE</span>
+
+            <nav class="sidebar-nav">
+                <a href="#overview" class="nav-item active" data-page="overview">
+                    <span class="nav-icon">▦</span>
+                    <span>Overview</span>
+                </a>
+
+                <a href="#enquiries" class="nav-item" data-page="enquiries">
+                    <span class="nav-icon">▤</span>
+                    <span>All Enquiries</span>
+                    <span class="nav-count" id="sidebarEnquiryCount">0</span>
+                </a>
+            </nav>
+        </div>
+
+        <div class="sidebar-bottom">
+            <div class="studio-card">
+                <div class="studio-avatar">F</div>
+                <div>
+                    <h4>FORMA Studio</h4>
+                    <p>Admin Workspace</p>
+                </div>
+            </div>
+
+            <p class="sidebar-footer">© 2026 FORMA Studio</p>
+        </div>
+
+    </aside>
+
+
+    <!-- Main Content -->
+    <main class="main-content">
+
+        <!-- Topbar -->
+        <header class="topbar">
+
+            <div class="topbar-left">
+                <button class="menu-toggle" id="sidebarToggle"
+                        aria-label="Toggle sidebar"
+                        aria-expanded="false">
+                    <span></span>
+                    <span></span>
+                </button>
+
+                <div>
+                    <p class="topbar-eyebrow">FORMA / WORKSPACE</p>
+                    <h2 id="pageTitle">Overview</h2>
+                </div>
+            </div>
+
+            <div class="topbar-right">
+                <div class="topbar-date" id="currentDate"></div>
+
+                <div class="admin-avatar" title="Administrator">A</div>
+            </div>
+
+        </header>
+
+
+        <!-- Dashboard Pages -->
+        <div class="page-content">
+
+            <!-- Overview -->
+            <section class="dashboard-page active" id="overviewPage">
+
+                <div class="welcome-section">
+                    <div>
+                        <span class="section-eyebrow">YOUR STUDIO AT A GLANCE</span>
+                        <h1>Good to see you<span>.</span></h1>
+                        <p>Here's what's happening with your enquiries.</p>
+                    </div>
+
+                    <button class="btn-primary" id="viewAllEnquiries">
+                        View All Enquiries <span>↗</span>
+                    </button>
+                </div>
+
+
+                <!-- Statistics -->
+                <div class="stats-grid">
+
+                    <article class="stat-card total-card">
+                        <div class="stat-top">
+                            <span class="stat-label">Total Enquiries</span>
+                            <span class="stat-icon">▤</span>
+                        </div>
+
+                        <h2 id="totalEnquiries">0</h2>
+                        <p>All received enquiries</p>
+                    </article>
+
+
+                    <article class="stat-card new-card">
+                        <div class="stat-top">
+                            <span class="stat-label">New Enquiries</span>
+                            <span class="stat-icon">✳</span>
+                        </div>
+
+                        <h2 id="newEnquiries">0</h2>
+                        <p>Awaiting your response</p>
+                    </article>
+
+
+                    <article class="stat-card contacted-card">
+                        <div class="stat-top">
+                            <span class="stat-label">Contacted</span>
+                            <span class="stat-icon">↗</span>
+                        </div>
+
+                        <h2 id="contactedEnquiries">0</h2>
+                        <p>Follow-up in progress</p>
+                    </article>
+
+
+                    <article class="stat-card closed-card">
+                        <div class="stat-top">
+                            <span class="stat-label">Closed</span>
+                            <span class="stat-icon">✓</span>
+                        </div>
+
+                        <h2 id="closedEnquiries">0</h2>
+                        <p>Successfully completed</p>
+                    </article>
+
+                </div>
+
+
+                <!-- Recent Enquiries -->
+                <section class="content-card recent-section">
+
+                    <div class="card-heading">
+                        <div>
+                            <span class="section-eyebrow">LATEST ACTIVITY</span>
+                            <h2>Recent Enquiries</h2>
+                        </div>
+
+                        <button class="text-button" id="recentViewAll">
+                            View All ↗
+                        </button>
+                    </div>
+
+                    <div class="table-wrapper">
+                        <table class="enquiry-table">
+                            <thead>
+                                <tr>
+                                    <th>CLIENT</th>
+                                    <th>SERVICE</th>
+                                    <th>DATE</th>
+                                    <th>STATUS</th>
+                                    <th>ACTION</th>
+                                </tr>
+                            </thead>
+
+                            <tbody id="recentEnquiriesBody">
+                                <tr>
+                                    <td colspan="5" class="table-message">
+                                        Loading enquiries...
+                                    </td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+
+                </section>
+
+            </section>
+
+
+            <!-- All Enquiries Page -->
+            <section class="dashboard-page" id="enquiriesPage">
+
+                <div class="page-heading">
+                    <div>
+                        <span class="section-eyebrow">CLIENT MANAGEMENT</span>
+                        <h1>All Enquiries<span>.</span></h1>
+                        <p>Manage and track every client enquiry in one place.</p>
+                    </div>
+                </div>
+
+
+                <!-- Filters -->
+                <section class="content-card enquiry-management">
+
+                    <div class="filter-toolbar">
+
+                        <div class="search-box">
+                            <span class="search-icon">⌕</span>
+
+                            <input
+                                type="search"
+                                id="searchInput"
+                                placeholder="Search by name or phone..."
+                                aria-label="Search enquiries by name or phone"
+                            >
+                        </div>
+
+
+                        <div class="filter-group">
+                            <label for="statusFilter">Status</label>
+
+                            <select id="statusFilter">
+                                <option value="">All Status</option>
+                                <option value="New">New</option>
+                                <option value="Contacted">Contacted</option>
+                                <option value="Closed">Closed</option>
+                            </select>
+                        </div>
+
+                    </div>
+
+
+                    <div class="table-info">
+                        <p>Enquiry Records</p>
+                        <span id="enquiryResultCount">0 enquiries</span>
+                    </div>
+
+
+                    <div class="table-wrapper">
+                        <table class="enquiry-table">
+
+                            <thead>
+                                <tr>
+                                    <th>CLIENT DETAILS</th>
+                                    <th>SERVICE</th>
+                                    <th>MESSAGE</th>
+                                    <th>DATE</th>
+                                    <th>STATUS</th>
+                                    <th>ACTIONS</th>
+                                </tr>
+                            </thead>
+
+                            <tbody id="enquiriesTableBody">
+                                <tr>
+                                    <td colspan="6" class="table-message">
+                                        Loading enquiries...
+                                    </td>
+                                </tr>
+                            </tbody>
+
+                        </table>
+                    </div>
+
+                    <div class="empty-state" id="emptyState" hidden>
+                        <div class="empty-icon">▤</div>
+                        <h3>No enquiries found</h3>
+                        <p>New client enquiries will appear here.</p>
+                    </div>
+
+                </section>
+
+            </section>
+
+        </div>
+
+    </main>
+
+</div>
+
+
+<!-- Enquiry Details Modal -->
+<div class="modal-overlay" id="enquiryModal" hidden>
+
+    <div class="modal-box" role="dialog"
+         aria-modal="true"
+         aria-labelledby="modalTitle">
+
+        <div class="modal-header">
+            <div>
+                <span class="section-eyebrow">CLIENT INFORMATION</span>
+                <h2 id="modalTitle">Enquiry Details</h2>
+            </div>
+
+            <button class="modal-close" id="closeModal"
+                    aria-label="Close modal">×</button>
+        </div>
+
+        <div class="modal-body" id="modalBody">
+            <!-- Enquiry details will be inserted safely using JavaScript -->
+        </div>
+
+        <div class="modal-footer">
+            <button class="btn-secondary" id="modalCloseButton">Close</button>
+        </div>
+
+    </div>
+
+</div>
+
+
+<!-- Notification -->
+<div class="notification" id="notification" role="status"
+     aria-live="polite"></div>
+
+
+<!-- JavaScript -->
+<script src="js/notifications.js"></script>
+<script src="js/filters.js"></script>
+<script src="js/enquiries.js"></script>
+<script src="js/dashboard.js"></script>
+
+</body>
+</html>

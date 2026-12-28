@@ -1,0 +1,350 @@
+
+/* =========================================
+   FORMA ADMIN - COMPONENT STYLES
+========================================= */
+
+/* CLIENT INFORMATION */
+
+.client-info {
+    display: flex;
+    align-items: center;
+    gap: 11px;
+    min-width: 150px;
+}
+
+.client-avatar {
+    width: 36px;
+    height: 36px;
+    flex-shrink: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 50%;
+    background: var(--cream-dark);
+    color: var(--primary-dark);
+    font-family: var(--font-heading);
+    font-size: 15px;
+    font-weight: 600;
+}
+
+.client-details h4 {
+    font-size: 11px;
+    font-weight: 700;
+    color: var(--dark);
+}
+
+.client-details p {
+    margin-top: 4px;
+    font-size: 10px;
+    color: var(--text-light);
+}
+
+/* CLIENT CONTACT */
+
+.contact-details {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+}
+
+.contact-details a {
+    color: var(--text-light);
+    font-size: 10px;
+    transition: 0.2s;
+}
+
+.contact-details a:hover {
+    color: var(--primary);
+}
+
+/* SERVICE TEXT */
+
+.service-name {
+    display: inline-block;
+    max-width: 180px;
+    color: var(--text);
+    font-size: 11px;
+    font-weight: 600;
+    line-height: 1.5;
+}
+
+/* MESSAGE PREVIEW */
+
+.message-preview {
+    display: block;
+    max-width: 190px;
+    overflow: hidden;
+    color: var(--text-light);
+    font-size: 10px;
+    line-height: 1.6;
+    white-space: nowrap;
+    text-overflow: ellipsis;
+}
+
+/* DATE */
+
+.date-text {
+    color: var(--text-light);
+    font-size: 10px;
+    white-space: nowrap;
+}
+
+.date-text strong {
+    display: block;
+    margin-bottom: 4px;
+    color: var(--text);
+    font-size: 11px;
+    font-weight: 600;
+}
+
+/* =========================================
+   STATUS BADGES
+========================================= */
+
+.status-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 7px 11px;
+    border-radius: 30px;
+    font-size: 9px;
+    font-weight: 700;
+    white-space: nowrap;
+}
+
+.status-badge::before {
+    content: "";
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: currentColor;
+}
+
+.status-new {
+    background: #f8f1df;
+    color: #a47b31;
+}
+
+.status-contacted {
+    background: #edf0e7;
+    color: #66744c;
+}
+
+.status-closed {
+    background: #e9f2eb;
+    color: #477653;
+}
+
+/* =========================================
+   STATUS SELECT
+========================================= */
+
+.status-select {
+    min-width: 112px;
+    padding: 8px 9px;
+    border: 1px solid var(--border);
+    border-radius: 4px;
+    background: var(--white);
+    color: var(--text);
+    font-size: 10px;
+    cursor: pointer;
+    outline: none;
+    transition: 0.2s;
+}
+
+.status-select:focus {
+    border-color: var(--primary);
+}
+
+/* =========================================
+   ACTION BUTTONS
+========================================= */
+
+.action-buttons {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+}
+
+.action-btn {
+    width: 31px;
+    height: 31px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    border: 1px solid var(--border);
+    border-radius: 4px;
+    background: var(--white);
+    color: var(--text-light);
+    font-size: 14px;
+    transition: 0.2s;
+}
+
+.action-btn:hover {
+    background: var(--cream);
+    color: var(--primary-dark);
+    border-color: var(--primary);
+}
+
+.action-btn.delete-btn:hover {
+    color: var(--danger);
+    background: #fbefed;
+    border-color: #e7c5c0;
+}
+
+.action-btn.view-btn:hover {
+    color: var(--primary-dark);
+}
+
+/* =========================================
+   MODAL DETAILS
+========================================= */
+
+.details-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 20px;
+}
+
+.detail-item {
+    min-width: 0;
+}
+
+.detail-item.full-width {
+    grid-column: 1 / -1;
+}
+
+.detail-item label {
+    display: block;
+    margin-bottom: 8px;
+    color: var(--text-light);
+    font-size: 9px;
+    font-weight: 700;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+}
+
+.detail-item p {
+    color: var(--text);
+    font-size: 12px;
+    line-height: 1.7;
+    overflow-wrap: anywhere;
+}
+
+.detail-item a {
+    color: var(--primary-dark);
+}
+
+.detail-message {
+    padding: 15px;
+    border-radius: 5px;
+    background: var(--cream);
+    white-space: pre-wrap;
+}
+
+/* =========================================
+   MODAL STATUS SECTION
+========================================= */
+
+.modal-status-section {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 15px;
+    padding: 17px 0;
+    margin-top: 20px;
+    border-top: 1px solid var(--border);
+}
+
+.modal-status-section label {
+    font-size: 11px;
+    font-weight: 700;
+}
+
+.modal-status-section select {
+    padding: 9px 12px;
+    border: 1px solid var(--border);
+    border-radius: 4px;
+    background: var(--cream);
+    font-size: 11px;
+}
+
+/* =========================================
+   LOADING STATE
+========================================= */
+
+.loading-spinner {
+    width: 24px;
+    height: 24px;
+    margin: 20px auto;
+    border: 2px solid var(--cream-dark);
+    border-top-color: var(--primary);
+    border-radius: 50%;
+    animation: spin 0.7s linear infinite;
+}
+
+@keyframes spin {
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+/* =========================================
+   BUTTON LOADING
+========================================= */
+
+.btn-loading {
+    opacity: 0.7;
+    pointer-events: none;
+    cursor: wait;
+}
+
+/* =========================================
+   TABLE ROW ANIMATION
+========================================= */
+
+.enquiry-table tbody tr {
+    animation: rowAppear 0.25s ease both;
+}
+
+@keyframes rowAppear {
+    from {
+        opacity: 0;
+        transform: translateY(5px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* =========================================
+   FILTER CLEAR BUTTON
+========================================= */
+
+.clear-filter {
+    padding: 10px 13px;
+    background: transparent;
+    border: 1px solid var(--border);
+    border-radius: 4px;
+    color: var(--text-light);
+    font-size: 10px;
+    transition: 0.2s;
+}
+
+.clear-filter:hover {
+    color: var(--danger);
+    border-color: var(--danger);
+}
+
+/* =========================================
+   ACCESSIBILITY
+========================================= */
+
+.action-btn:focus-visible,
+.status-select:focus-visible,
+.modal-close:focus-visible {
+    outline: 2px solid var(--primary);
+    outline-offset: 3px;
+}
