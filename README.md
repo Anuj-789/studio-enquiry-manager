@@ -162,7 +162,6 @@ Both interfaces communicate with one centralized backend and share the same Mong
 ---
 
 ## ◈ PROJECT STRUCTURE
-
 ```text
 studio-enquiry-manager/
 │
@@ -170,13 +169,24 @@ studio-enquiry-manager/
 │   ├── customer/
 │   │   ├── index.html
 │   │   ├── css/
+│   │   │   ├── style.css
+│   │   │   └── responsive.css
 │   │   ├── js/
+│   │   │   ├── enquiry.js
+│   │   │   └── validation.js
 │   │   └── assets/
 │   │
 │   └── admin/
 │       ├── index.html
 │       ├── css/
+│       │   ├── dashboard.css
+│       │   ├── components.css
+│       │   └── responsive.css
 │       ├── js/
+│       │   ├── dashboard.js
+│       │   ├── enquiries.js
+│       │   ├── filters.js
+│       │   └── notifications.js
 │       └── assets/
 │
 ├── backend/
@@ -184,11 +194,17 @@ studio-enquiry-manager/
 │   ├── config.py
 │   ├── requirements.txt
 │   ├── database/
+│   │   └── db.py
 │   ├── models/
+│   │   └── enquiry_model.py
 │   ├── routes/
+│   │   └── enquiry_routes.py
 │   ├── controllers/
+│   │   └── enquiry_controller.py
 │   ├── services/
+│   │   └── enquiry_service.py
 │   └── validators/
+│       └── enquiry_validator.py
 │
 ├── sample_data.json
 ├── .gitignore
